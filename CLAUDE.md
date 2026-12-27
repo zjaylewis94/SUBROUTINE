@@ -14,10 +14,8 @@ else here.** New content belongs in Zach's saved data, which syncs to the privat
   `main`, but it's still in git history. Clearing that needs a history rewrite on `main`, which is Zach's call.
 
 ## The file
-- `index.html` is the whole app: a single self-contained file (~8,900 lines), vanilla JS, no build step. Keep it that way.
-  - CSS: lines ~15–1427.
-  - App script: ~1464–8463.
-  - GitHub sync: a second `<script>` at the end, ~8466–8878.
+- `index.html` is the whole app: a single self-contained file, vanilla JS, no build step. Keep it that way.
+  - In order: one `<style>` block, the main app `<script>`, then a second `<script>` for GitHub sync.
 - One global state object `S`. `save()` stamps `S._ts`, writes localStorage, and hands the JSON to `window._fbSave`
   (the name is left over from Firebase; it's GitHub sync now). `renderApp()` rebuilds the sidebar, tab bar, right sidebar and canvas.
 - Navigation is `curTab` (a box id, `home`, or `lists`) plus `curSec`. `renderCanvasInner()` dispatches on them.
